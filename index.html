@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mateus ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+}
+
+/* ENVELOPE */
+.envelope {
+    width: 300px;
+    height: 190px;
+    background: #ffffff;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    transition: transform 0.6s;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 95px solid #eaeaea;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+/* CARTA */
+.carta {
+    display: none;
+    position: absolute;
+    max-width: 90%;
+    background: rgba(255,255,255,0.97);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+    text-align: center;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* TÍTULO */
+.carta .data {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1b3c59;
+    margin-bottom: 20px;
+}
+
+/* FOTO */
+.carta img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    background: #f2f2f2;
+    border-radius: 50%;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    padding: 5px;
+}
+
+.carta h1 {
+    color: #1b3c59;
+}
+
+.carta p {
+    font-size: 18px;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* CORAÇÕES */
+.coracao {
+    position: fixed;
+    color: #ff4d6d;
+    font-size: 24px;
+    animation: subir 5s linear forwards;
+}
+
+@keyframes subir {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* FOGOS */
+.fogo {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: gold;
+    border-radius: 50%;
+    animation: explodir 1.2s ease-out forwards;
+}
+
+@keyframes explodir {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(14); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="abrirCarta()"></div>
+
+<div class="carta" id="carta">
+
+    <div class="data">Juntos desde 12 de Junho de 2024 ❤️</div>
+
+    <img src="foto.jpg" alt="Nós dois ❤️">
+
+    <h1>Meu amor</h1>
+
+    <p>
+    Desde que você chegou, parece que as coisas finalmente se encaixaram.
+    A vida ficou mais leve, mais bonita e, acima de tudo, muito mais verdadeira.
+    É engraçado como hoje eu não consigo mais imaginar minha rotina sem você nela.
+    </p>
+
+    <p>
+    Você se tornou o meu abraço seguro, aquele lugar onde eu sei que posso descansar
+    depois de qualquer dia difícil. É no seu sorriso fácil que eu encontro a paz
+    que agora mora no meu coração.
+    </p>
+
+    <p>
+    O que eu mais valorizo são os pequenos detalhes: o seu cuidado comigo,
+    as conversas bobas e cada momento que a gente divide,
+    sempre me lembrando da sorte que eu tenho por te amar.
+    </p>
+
+    <p>
+    Obrigada por ser exatamente assim, desse seu jeitinho.
+    Por me apoiar quando eu preciso, por me proteger
+    e por me fazer sentir a pessoa mais amada do mundo todos os dias.
+    </p>
+
+    <p>
+    Que a gente continue cuidando um do outro e construindo a nossa história
+    com paciência, risadas e todos os sonhos que ainda temos pela frente.
+    Eu escolho você hoje e sempre.
+    </p>
+
+    <p><strong>– De Gabi para Mateus 💙</strong></p>
+</div>
+
+<script>
+function abrirCarta() {
+    document.querySelector('.envelope').style.display = 'none';
+    document.getElementById('carta').style.display = 'block';
+
+    for (let i = 0; i < 50; i++) criarCoracao();
+    for (let i = 0; i < 14; i++) criarFogo();
+}
+
+function criarCoracao() {
+    const c = document.createElement('div');
+    c.className = 'coracao';
+    c.innerHTML = '❤️';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.fontSize = Math.random() * 18 + 18 + 'px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+}
+
+function criarFogo() {
+    const f = document.createElement('div');
+    f.className = 'fogo';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1200);
+}
+</script>
+
+</body>
+</html>
+
+
